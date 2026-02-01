@@ -68,21 +68,109 @@ public void ProcessNumbers(int[] numbers)
 }
 
 //4
-Избегание ненужного использования LINQ
-
 public void PrintPositiveNumbers(int[] numbers)
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        if (numbers[i] > 0)
+        {
+            Console.WriteLine(numbers[i]);
+        }
+    }
+}
+
+//5
+
+public int Divide(int a, int b)
 
 {
-
-    var positiveNumbers = numbers.Where(n => n > 0).OrderBy(n => n).ToList();
-
-
-    foreach (var number in positiveNumbers)
-
+    if (b == 0)
     {
-
-        Console.WriteLine(number);
-
+        return 0;
     }
 
+    return a / b;
+
+}
+//6
+
+public class User
+{
+    public string Name { get; set; }
+
+    public string Email { get; set; }
+
+    public string Address { get; set; }
+
+    public class UserManager
+    {
+
+        public void SaveToDatabase(User user)
+        {
+
+            // Код для сохранения пользователя в базу данных
+
+        }
+    }
+    public class MessageService
+    {
+        public void SendEmail()
+        {
+            // Код для отправки электронного письма пользователю
+
+        }
+    }
+    public class LabelPrinter
+    {
+        public void PrintAddressLabel()
+        {
+            // Код для печати адресного ярлыка
+
+        }
+    }
+
+}
+//7
+
+
+public class FileReader
+{
+    public string ReadFile(string filePath)
+    {
+
+
+        return File.ReadAllText(filePath);
+    }
+}
+
+//8 
+
+public interface IReportFormat
+{
+    void Generate(string reportData);
+}
+
+// PDF реализация
+public class PdfReport : IReportFormat
+{
+    public void Generate(string reportData)
+    {
+
+        Console.WriteLine("PDF report generated: " + reportData);
+    }
+}
+
+public class ReportGenerator
+{
+    private readonly IReportFormat _reportFormat;
+
+    public ReportGenerator(IReportFormat reportFormat)
+    {
+        _reportFormat = reportFormat;
+    }
+
+    public void GenerateReport(string reportData)
+    {
+        _reportFormat.Generate(reportData);
+    }
 }
